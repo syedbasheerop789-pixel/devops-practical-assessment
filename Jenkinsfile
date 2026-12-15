@@ -40,6 +40,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker image'
+
                 dir('app') {
                     bat 'docker build -t %IMAGE_NAME% .'
                 }
@@ -52,9 +53,12 @@ pipeline {
                 echo 'Scanning Docker image using Trivy'
 
                 bat '''
+                docker save %IMAGE_NAME% -o image.tar
+
                 docker run --rm ^
+                -v %CD%:/work ^
                 aquasec/trivy:latest ^
-                image %IMAGE_NAME%
+                image --input /work/image.tar
                 '''
             }
         }
@@ -65,8 +69,8 @@ pipeline {
                 echo 'Deploying Docker container'
 
                 bat '''
-                docker stop %CONTAINER_NAME% || exit 0
-                docker rm %CONTAINER_NAME% || exit 0
+                docker stop %CONTAINER_NAME% || exit /b 0
+                docker rm %CONTAINER_NAME% || exit /b 0
 
                 docker run -d ^
                 -p 3000:3000 ^
