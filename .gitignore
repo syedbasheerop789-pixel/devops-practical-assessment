@@ -1,4 +1,16 @@
-node_modules/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Terraform provider binaries
+terraform-provider-*
+
+# Secrets
+*.pem
 .env
-*.log
+
+# OS files
+Thumbs.db
 .DS_Store
