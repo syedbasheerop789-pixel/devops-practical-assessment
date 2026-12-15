@@ -13,4 +13,5 @@ terraform-provider-*
 
 # OS files
 Thumbs.db
-.DS_Store
+.DS_Storenode_modules/ 
+app/node_modules/ 
