@@ -20,6 +20,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo 'Installing Node.js dependencies'
+
                 dir('app') {
                     bat 'npm install'
                 }
@@ -30,6 +31,7 @@ pipeline {
         stage('Run Tests') {
             steps {
                 echo 'Running application tests'
+
                 dir('app') {
                     bat 'npm test'
                 }
